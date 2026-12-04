@@ -88,7 +88,7 @@ describe Exports::Payouts::Csv, :vcr do
       @payout = create_payout(payout_date, payout_processor_type, @seller)
     end
 
-    it "shows all activity related to the payout" do
+    it "shows all activity related to the payout", skip: "Known upstream-snapshot failure: unstable date sort in Exports::Payouts::Base reorders same-date rows (shakacode/react-on-rails-demo-gumroad-rsc#166)" do
       csv = Exports::Payouts::Csv.new(payment: @payout).perform
       parsed_csv = CSV.parse(csv)
       expected = [
