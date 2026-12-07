@@ -532,3 +532,12 @@ bin/rspec spec/requests/balance_pages_spec.rb
 ```
 
 This will disable Spring for the current session, allowing the tests to run without triggering the `fork()`-related crash.
+
+### Skipped payout export specs
+
+Two specs are skipped because they fail on the Gumroad code this demo is based on. They are not a React on Rails problem:
+
+- `spec/controllers/api/v2/payouts_controller_spec.rb`: "includes the transactions array with all balance affecting transactions"
+- `spec/services/exports/payouts/csv_spec.rb`: "shows all activity related to the payout"
+
+`Exports::Payouts::Base` sorts payout rows by date with an unstable sort, so rows that share a date can come back in a different order than the specs expect. This demo keeps Gumroad's app code as it was copied and does not pull in single upstream fixes, so the specs are skipped instead of the code being changed. Upstream Gumroad made this sort stable in [antiwork/gumroad#5779](https://github.com/antiwork/gumroad/commit/d3dc4b43e5b827eb9096876e9cc6b2f1fb4b7682). Remove both skips when a full upstream sync brings that change in. Details are in [#166](https://github.com/shakacode/react-on-rails-demo-gumroad-rsc/issues/166).
