@@ -252,17 +252,17 @@ bin/test-cpflow-github-flow
 docker build -f .controlplane/Dockerfile -t gumroad-rsc-cpflow-smoke .
 ```
 
-The wrappers currently point at the commit of the `v6.2.0` release:
+The wrappers currently point at the commit of the `v6.4.0` release:
 
 ```yaml
-uses: shakacode/control-plane-flow/.github/workflows/<workflow>.yml@4c1d987d66e3f9707d7628235ffdb0dfa6a5d266 # v6.2.0
+uses: shakacode/control-plane-flow/.github/workflows/<workflow>.yml@497a9ba73bdf627904c0ace8ccc741cc722b94b4 # v6.4.0
 ```
 
 To update only the pinned reusable-workflow ref, pass the release tag and its
 commit SHA:
 
 ```sh
-bin/pin-cpflow-github-ref --version v6.2.0 4c1d987d66e3f9707d7628235ffdb0dfa6a5d266
+bin/pin-cpflow-github-ref --version v6.4.0 497a9ba73bdf627904c0ace8ccc741cc722b94b4
 ```
 
 `bin/test-cpflow-github-flow-custom` rejects release tags older than `v5.2.0`
